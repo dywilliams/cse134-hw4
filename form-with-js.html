@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Form (With JS) | Dev Portfolio &amp; Garden</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48dGV4dCB5PSIuOWVtIiBmb250LXNpemU9IjkwIj7imInvuI88L3RleHQ+PC9zdmc+">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js" defer></script>
+  <script src="form.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Dev Portfolio &amp; Garden</h1>
+      <div class="header-controls">
+        <nav>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="now.html">Now</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="experiments.html">Experiments</a></li>
+            <li><a href="form-no-js.html">Form (No JS)</a></li>
+            <li><a href="form-with-js.html"><strong>Form (With JS)</strong></a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" hidden>Dark Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <p class="eyebrow"><span>form-with-js.html / Progressively Enhanced Form</span></p>
+      <h2>Contact Form (With JavaScript)</h2>
+      <p>Enhanced with Constraint Validation guidance, live character counting, and serialized error tracking while remaining usable without JavaScript.</p>
+
+      <div class="contact-grid">
+        <article>
+          <h3>Send a message</h3>
+          <form id="contact-form" action="https://httpbin.org/post" method="post">
+            <fieldset>
+              <legend>Inquiry Details</legend>
+
+              <div class="form-stack">
+                <div class="form-field">
+                  <label for="name">Name <span class="required-tag">(required)</span></label>
+                  <p class="field-instructions" id="name-instructions">Enter 1 to 100 characters. All letters, spaces, hyphens, and apostrophes are accepted.</p>
+                  <input type="text" id="name" name="name" autocomplete="name" required minlength="1" maxlength="100" aria-describedby="name-instructions name-error">
+                  <p class="field-feedback" id="name-error" hidden></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="email">Email <span class="required-tag">(required)</span></label>
+                  <p class="field-instructions" id="email-instructions">Enter a valid email address (for example, name@example.com).</p>
+                  <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-instructions email-error">
+                  <p class="field-feedback" id="email-error" hidden></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="comments">Comments <span class="required-tag">(required)</span></label>
+                  <p class="field-instructions" id="comments-instructions">Enter between 10 and 1,000 characters so there is enough context to reply helpfully.</p>
+                  <textarea id="comments" name="comments" rows="6" required minlength="10" maxlength="1000" aria-describedby="comments-instructions comments-error"></textarea>
+                  <p class="field-feedback" id="comments-error" hidden></p>
+                </div>
+
+                <div id="form-info" class="form-output form-info" aria-live="polite" hidden></div>
+                <div id="form-errors" class="form-output form-errors" role="region" aria-label="Form validation errors" aria-live="polite" hidden></div>
+
+                <input type="hidden" name="possible_bot" value="true">
+                <input type="hidden" name="form-errors" id="form-errors-input" value="[]">
+
+                <div class="form-actions">
+                  <button type="submit">Send Message</button>
+                  <span class="field-instructions">Submits via POST to httpbin.org/post.</span>
+                </div>
+              </div>
+            </fieldset>
+          </form>
+        </article>
+
+        <aside>
+          <h3>Enhancements Active</h3>
+          <h4>Constraint Validation API</h4>
+          <p>Provides tailored guidance when a field is missing, malformed, or shorter than the required length.</p>
+          <h4>Character Counter &amp; History</h4>
+          <p>Tracks remaining characters up to 1,000 and includes serialized validation history in <code>form-errors</code> upon submission.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <p>&copy; 2026 Dylan Williams</p>
+        <p>An independent corner of the web.</p>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="now.html">/now</a></li>
+          <li><a href="projects.html">/uses</a></li>
+          <li><a href="experiments.html">/colophon</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub &#x2197;</a></li>
+          <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn &#x2197;</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
